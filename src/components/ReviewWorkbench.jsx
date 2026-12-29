@@ -39,7 +39,7 @@ uncertainFields: data.uncertainFields.filter((k) => k !== fieldKey),
 };
 
 const updateProject = (field, value) => {
-const key = project.${field};
+const key = `project.${field}`;
 onChange({
 ...data,
 project: { ...data.project, [field]: value },
@@ -48,7 +48,7 @@ uncertainFields: (data.uncertainFields || []).filter((k) => k !== key),
 };
 
 const updateBeam = (index, field, value) => {
-const key = beams.${index}.${field};
+const key = `beams.${index}.${field}`;
 const next = data.beams.map((b, i) => (i === index ? { ...b, [field]: value } : b));
 onChange({
 ...data,
@@ -64,7 +64,7 @@ onChange({
 beams: [
 ...data.beams,
 {
-id: B${nextNum},
+id: `B${nextNum}`,
 width: '',
 depth: '',
 clearCover: '',
@@ -81,12 +81,12 @@ const removeBeam = (index) => {
 onChange({
 ...data,
 beams: data.beams.filter((_, i) => i !== index),
-uncertainFields: (data.uncertainFields || []).filter((k) => !k.startsWith(beams.${index}.)),
+uncertainFields: (data.uncertainFields || []).filter((k) => !k.startsWith(`beams.${index}.`)),
 });
 };
 
 const updateColumn = (index, field, value) => {
-const key = columns.${index}.${field};
+const key = `columns.${index}.${field}`;
 const next = data.columns.map((c, i) => (i === index ? { ...c, [field]: value } : c));
 onChange({
 ...data,
@@ -102,7 +102,7 @@ onChange({
 columns: [
 ...data.columns,
 {
-id: C${nextNum},
+id: `C${nextNum}`,
 width: '',
 depth: '',
 clearCover: '',
@@ -119,20 +119,20 @@ const removeColumn = (index) => {
 onChange({
 ...data,
 columns: data.columns.filter((_, i) => i !== index),
-uncertainFields: (data.uncertainFields || []).filter((k) => !k.startsWith(columns.${index}.)),
+uncertainFields: (data.uncertainFields || []).filter((k) => !k.startsWith(`columns.${index}.`)),
 });
 };
 
 const fieldClass = (key) => {
 const issue = issues[key];
 if (!issue) return 'field';
-return field ${issue.level === 'missing' ? 'has-missing' : 'has-uncertain'};
+return `field ${issue.level === 'missing' ? 'has-missing' : 'has-uncertain'}`;
 };
 
 const renderHint = (key) => {
 const issue = issues[key];
 if (!issue) return null;
-return <span className={field-hint ${issue.level}}>{issue.message}</span>;
+return <span className={`field-hint ${issue.level}`}>{issue.message}</span>;
 };
 
 return (
